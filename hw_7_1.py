@@ -2,19 +2,6 @@ import re
 from datetime import datetime, timedelta
 from collections import UserDict
 
-# Декоратор для обробки помилок
-def input_error(func):
-    def wrapper(*args, **kwargs):
-        try:
-            return func(*args, **kwargs)
-        except KeyError:
-            return "Контакт не знайдено."
-        except ValueError as e:
-            return f"Помилка: {e}"
-        except IndexError:
-            return "Недостатньо аргументів. Спробуйте ще раз."
-    return wrapper
-
 # Базове поле
 class Field:
     def __init__(self, value):
